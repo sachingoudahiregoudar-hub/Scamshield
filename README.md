@@ -1,68 +1,37 @@
-# ScamShield
+# ScamShield Pro
 
-A Streamlit-based educational website URL risk screening application.
+A Streamlit educational multi-scam screening app.
 
-## Requirements
-- Python 3.10 or newer
-- Internet connection for installing packages
-- Optional: Google Safe Browsing API key
+## Features
+- URL structure and phishing-indicator scanner
+- SMS / WhatsApp / social-message scam phrase scanner
+- Email content phishing indicator scanner
+- Phone number, UPI ID and email-format checks
+- Session-only scan history and CSV export
+- Optional Google Safe Browsing URL lookup using an environment variable
+- India-focused safety guidance, including 1930 and cybercrime.gov.in
 
-## Install and run
-
-### Windows
-1. Install Python from https://www.python.org/downloads/
-2. During installation, enable **Add Python to PATH**.
-3. Open this folder in VS Code.
-4. Open Terminal and run:
-
-```powershell
-py -m venv .venv
-.venv\Scripts\Activate.ps1
-py -m pip install -r requirements.txt
-py -m streamlit run app.py
-```
-
-If PowerShell blocks activation, you can skip activation and run:
-
-```powershell
-py -m pip install -r requirements.txt
-py -m streamlit run app.py
-```
-
-### macOS / Linux
-
+## Run locally
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-python -m streamlit run app.py
+python -m venv .venv
+# Windows: .venv\Scripts\activate
+# macOS/Linux: source .venv/bin/activate
+pip install -r requirements.txt
+streamlit run app.py
 ```
+
+## Deploy on Streamlit Community Cloud
+1. Upload `app.py`, `requirements.txt`, `README.md`, and `.gitignore` to your GitHub repository.
+2. In Streamlit Community Cloud, select the repository, branch `main`, and main file `app.py`.
+3. Deploy.
 
 ## Optional Google Safe Browsing
+Set `GOOGLE_SAFE_BROWSING_KEY` as an environment variable / Streamlit secret. Without it, the app still performs local URL checks.
 
-Set an environment variable named `GOOGLE_SAFE_BROWSING_KEY` before starting Streamlit.
-
-Windows PowerShell:
-```powershell
-$env:GOOGLE_SAFE_BROWSING_KEY="YOUR_API_KEY"
-py -m streamlit run app.py
+For Streamlit secrets, add:
+```toml
+GOOGLE_SAFE_BROWSING_KEY = "your_api_key"
 ```
-
-macOS / Linux:
-```bash
-export GOOGLE_SAFE_BROWSING_KEY="YOUR_API_KEY"
-python -m streamlit run app.py
-```
-
-Do not commit API keys to GitHub or put them directly in source code. Check Google's current API eligibility, terms, quotas and pricing before use.
-
-## What it does
-- Validates and normalizes HTTP/HTTPS URLs
-- Screens for common URL-based warning indicators
-- Calculates an explainable heuristic risk score
-- Optionally checks Google Safe Browsing
-- Keeps session-only scan history
-- Exports reports as CSV
 
 ## Important limitations
-This is an educational screening tool, not a guarantee that a website is safe or fraudulent. The risk score is not a probability. URL patterns alone cannot establish legitimacy. The app does not open or fetch the submitted website. Scan history is stored only in the active Streamlit session.
+This app uses heuristic keyword and format checks. It does not verify a phone number's owner, UPI account holder, email sender identity, or a website's real-world legitimacy. It does not open submitted URLs. A low score is not a safety guarantee. Do not paste OTPs, passwords, PINs, full card numbers, or other secrets into the app.
